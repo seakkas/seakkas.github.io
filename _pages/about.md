@@ -1,6 +1,5 @@
 ---
 permalink: /
-title: ""
 excerpt: "About me"
 author_profile: true
 redirect_from: 
@@ -25,3 +24,14 @@ I work as a Research Scientist at [Meta](https://meta.com). I currently work on 
 - [04/2025] I successfully defended my PhD.
 - [03/2024] I was awarded the NSF Student Travel Grant to attend the ACM Web Conference 2024 (WWW24).
 - [01/2024] Our work "[GNNShap: Scalable and Accurate GNN Explanation using Shapley Values](https://arxiv.org/ftp/arxiv/papers/2401/2401.04829.pdf)" has been accepted as a conference paper at the ACM Web Conference 2024 (Acceptance rate 20.02%).
+
+## Selected Publications
+{% assign selected = site.publications | where: "selected", true | reverse %}
+<ul>
+{% for post in selected %}
+  <li><a href="{{ post.url }}">{{ post.title }}</a>
+  {% include publication-citation.html citation=post.citation %}</li>
+{% endfor %}
+</ul>
+
+[All publications](/publications/)

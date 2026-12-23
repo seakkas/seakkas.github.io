@@ -1,0 +1,5 @@
+{% comment %} Splits a citation of the form: authors, &quot;title.&quot; venue details {% endcomment %}
+{% assign cite_parts = include.citation | split: "&quot;" %}
+{% capture cite_authors %}{{ cite_parts | first | strip }}|{% endcapture %}
+{% assign cite_authors = cite_authors | replace: ",|", "" | replace: "|", "" | replace: "Selahattin Akkas", "<strong>Selahattin Akkas</strong>" %}
+<p>{{ cite_authors }}<br><i>{{ cite_parts | last | strip }}</i></p>
